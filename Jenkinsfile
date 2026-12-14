@@ -11,6 +11,7 @@ pipeline {
             steps {
                 sh 'docker compose down --remove-orphans || true'
                 sh 'docker compose build'
+                sh 'docker compose up -d'
             } 
         }
         stage('Verify Containers') {
