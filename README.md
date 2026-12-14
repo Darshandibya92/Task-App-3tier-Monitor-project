@@ -18,4 +18,4 @@
 4. Access:
    - App: `http://<EC2_PUBLIC_IP>/`
    - Prometheus: `http://<EC2_PUBLIC_IP>:9090`
-   - Grafana: `http://<EC2_PUBLIC_IP>:3000` (default login `admin` / `admin_change_me`)
+   - Grafana: `http://<EC2_PUBLIC_IP>:3000` (default login `admin` / `admin_change_me`) ok 1
