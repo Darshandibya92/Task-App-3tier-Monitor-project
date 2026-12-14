@@ -7,5 +7,11 @@ pipeline {
                 checkout scm
             }
         }
+        stage('Build & Start Containers') {
+            steps {
+                sh 'docker compose down --remove-orphans || true'
+                sh 'sudo docker compose build'
+            } 
+        }
     }
 }
