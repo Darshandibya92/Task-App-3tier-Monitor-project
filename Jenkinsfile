@@ -13,5 +13,19 @@ pipeline {
                 sh 'docker compose build'
             } 
         }
+        stage('Verify Containers') {
+            steps {
+                sh 'docker compose ps'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Deployment successful!'
+        }
+        failure {
+            echo 'Deployment failed. Check console log.'
+        }
     }
 }
