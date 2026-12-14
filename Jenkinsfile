@@ -11,7 +11,8 @@ pipeline {
         stage('Build & Start Containers') {
             steps {
                 sh 'docker compose down --remove-orphans || true'
-                sh 'docker compose up -d --build'
+                sh 'sudo docker compose build'
+                sh 'sudo docker compose build'
             }
         }
 
