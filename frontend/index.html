@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3-Tier DevOps Task Tracker</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; background: #eef2ff; color: #1e3a8a; font-size: 14px; }
+    form { display: flex; gap: 8px; margin: 20px 0; }
+    input { flex: 1; padding: 10px; font-size: 15px; }
+    button { padding: 10px 16px; font-size: 15px; cursor: pointer; }
+    ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>3-Tier DevOps Task Tracker</h1>
+  <div id="health" class="badge">Checking health...</div>
+
+  <form id="taskForm">
+    <input id="taskInput" type="text" placeholder="Add a deployment or ops task..." required />
+    <button type="submit">Add Task</button>
+  </form>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    async function loadHealth() {
+      const el = document.getElementById("health");
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        el.textContent = res.ok ? `API: ${data.status} | DB: ${data.database}` : "API Unhealthy";
+      } catch {
+        el.textContent = "API Unreachable";
+      }
+    }
+
+    async function loadTasks() {
+      const res = await fetch("/api/tasks");
+      const tasks = await res.json();
+      const list = document.getElementById("taskList");
+      list.innerHTML = "";
+      tasks.forEach((t) => {
+        const li = document.createElement("li");
+        li.textContent = `#${t.id} - ${t.title}`;
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById("taskForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("taskInput");
+      const title = input.value.trim();
+      if (!title) return;
+      await fetch("/api/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title }),
+      });
+      input.value = "";
+      await loadTasks();
+    });
+
+    loadHealth();
+    loadTasks();
+  </script>
+</body>
+</html>
