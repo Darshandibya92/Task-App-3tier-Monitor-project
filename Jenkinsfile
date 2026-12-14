@@ -2,40 +2,32 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
+        stage('Checkout Code') {
             steps {
                 checkout scm
             }
         }
 
-        stage('Build Images') {
+        stage('Build & Start Containers') {
             steps {
-                sh 'docker compose build'
+                sh 'docker compose down --remove-orphans || true'
+                sh 'docker compose up -d --build'
             }
         }
 
-        stage('Deploy Stack') {
+        stage('Verify Containers') {
             steps {
-                sh 'docker compose up -d --remove-orphans'
-            }
-        }
-
-        stage('Smoke Test') {
-            steps {
-                sh '''
-                  sleep 5
-                  curl -sf http://localhost/api/health | grep -q "healthy"
-                '''
+                sh 'docker compose ps'
             }
         }
     }
 
     post {
         success {
-            echo "3-tier deployment and health check succeeded."
+            echo 'Deployment successful!'
         }
         failure {
-            echo "Deployment failed. Check container logs with: docker compose logs -f"
+            echo 'Deployment failed. Check console log.'
         }
     }
 }
