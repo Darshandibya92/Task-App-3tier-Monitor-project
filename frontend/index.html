@@ -6,25 +6,22 @@
   <title>Dibya Task Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"> 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #090d16 100%);
-      --card-bg: rgba(30, 41, 59, 0.62);
-      --glass-surface: rgba(255, 255, 255, 0.05);
-      --glass-hover: rgba(255, 255, 255, 0.11);
-      --card-border: rgba(255, 255, 255, 0.14);
-      --accent-primary: #38bdf8;
-      --accent-secondary: #818cf8;
-      --accent-purple: #c084fc;
+      --card-bg: rgba(9, 13, 30, 0.48);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --accent-cyan: #38bdf8;
+      --accent-violet: #a78bfa;
+      --accent-pink: #f472b6;
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --success-bg: rgba(16, 185, 129, 0.16);
-      --success-text: #34d399;
-      --success-border: rgba(52, 211, 153, 0.35);
-      --error-bg: rgba(239, 68, 68, 0.16);
-      --error-text: #f87171;
-      --error-border: rgba(248, 113, 113, 0.35);
+      --text-muted: #cbd5e1;
+      --success-bg: rgba(16, 185, 129, 0.18);
+      --success-text: #6ee7b7;
+      --success-border: rgba(110, 231, 183, 0.42);
+      --error-bg: rgba(239, 68, 68, 0.2);
+      --error-text: #fca5a5;
+      --error-border: rgba(252, 165, 165, 0.42);
     }
 
     * {
@@ -35,9 +32,6 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--bg-gradient);
-      background-size: 200% 200%;
-      animation: gradientShift 15s ease infinite;
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -46,37 +40,64 @@
       padding: 46px 16px;
       position: relative;
       overflow-x: hidden;
+      background: #040612;
     }
 
-    /* Decorative background glowing orbs */
-    body::before,
-    body::after {
-      content: "";
+    /* Star & Galaxy Backdrop */
+    .galaxy-bg {
       position: fixed;
-      width: 400px;
-      height: 400px;
-      border-radius: 50%;
-      filter: blur(115px);
+      inset: 0;
       z-index: 0;
       pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 22% 24%, rgba(139, 92, 246, 0.28) 0%, transparent 48%),
+        radial-gradient(ellipse at 78% 68%, rgba(56, 189, 248, 0.24) 0%, transparent 50%),
+        radial-gradient(ellipse at 56% 42%, rgba(236, 72, 153, 0.16) 0%, transparent 45%),
+        linear-gradient(160deg, #03050e 0%, #090d24 45%, #120826 78%, #040714 100%);
     }
 
-    body::before {
-      top: -90px;
-      left: -90px;
-      background: rgba(56, 189, 248, 0.25);
+    .galaxy-swirl {
+      position: absolute;
+      width: 140vmax;
+      height: 140vmax;
+      top: -20vmax;
+      left: -20vmax;
+      border-radius: 45%;
+      background:
+        conic-gradient(
+          from 40deg at 50% 50%,
+          transparent 0deg,
+          rgba(129, 140, 248, 0.08) 75deg,
+          rgba(56, 189, 248, 0.11) 150deg,
+          rgba(192, 132, 252, 0.09) 235deg,
+          transparent 360deg
+        );
+      filter: blur(48px);
+      animation: galaxySpin 75s linear infinite;
     }
 
-    body::after {
-      bottom: -90px;
-      right: -90px;
-      background: rgba(129, 140, 248, 0.25);
+    .stars-layer {
+      position: absolute;
+      inset: 0;
     }
 
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+      animation: twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes galaxySpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: var(--min-op, 0.25); transform: scale(0.9); }
+      50% { opacity: var(--max-op, 1); transform: scale(1.25); }
     }
 
     /* Main Glassmorphism Container */
@@ -84,15 +105,15 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 760px;
+      max-width: 790px;
       background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
       padding: 32px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
 
     /* Header Section */
@@ -106,16 +127,16 @@
     }
 
     .title-group h1 {
-      font-size: 1.75rem;
+      font-size: 1.78rem;
       font-weight: 700;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, var(--accent-purple));
+      background: linear-gradient(90deg, #ffffff, #93c5fd, #d8b4fe);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: -0.02em;
     }
 
     .title-group p {
-      font-size: 0.875rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -127,9 +148,10 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f1f5f9;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
       font-weight: 600;
@@ -163,20 +185,20 @@
       50% { opacity: 0.4; transform: scale(0.85); }
     }
 
-    /* Glass Design Tabs */
+    /* Transparent Glass Tabs */
     .glass-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       padding: 6px;
       margin-bottom: 24px;
-      background: rgba(9, 13, 22, 0.55);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 16px;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08),
-                  0 10px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+                  0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
     .glass-tab {
@@ -185,32 +207,37 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 16px;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
       font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: none;
       transition: all 0.25s ease;
     }
 
     .glass-tab:hover {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.06);
-      transform: none;
-      box-shadow: none;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
     }
 
     .glass-tab.active {
-      color: var(--text-main);
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.22));
-      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(167, 139, 250, 0.18));
+      border-color: rgba(255, 255, 255, 0.36);
       box-shadow: 0 6px 18px rgba(56, 189, 248, 0.18),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.25);
+                  inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+
+    .glass-tab[data-tab="deleteTab"].active {
+      background: linear-gradient(135deg, rgba(248, 113, 113, 0.24), rgba(192, 132, 252, 0.16));
+      border-color: rgba(252, 165, 165, 0.45);
+      box-shadow: 0 6px 18px rgba(248, 113, 113, 0.2),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .tab-pill {
@@ -218,8 +245,8 @@
       font-size: 0.72rem;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--accent-primary);
+      background: rgba(255, 255, 255, 0.12);
+      color: #e0f2fe;
     }
 
     .tab-panel {
@@ -249,47 +276,94 @@
       font-size: 0.95rem;
       font-family: 'Inter', sans-serif;
       color: var(--text-main);
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
       outline: none;
       transition: all 0.22s ease;
     }
 
     input::placeholder {
-      color: var(--text-muted);
+      color: rgba(226, 232, 240, 0.58);
     }
 
     input:focus {
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-      background: rgba(15, 23, 42, 0.9);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
+      background: rgba(15, 23, 42, 0.58);
     }
 
-    .btn-primary {
-      padding: 13px 22px;
-      font-size: 0.92rem;
+    /* Transparent Glass Buttons */
+    .glass-btn {
+      padding: 11px 18px;
+      font-size: 0.88rem;
       font-weight: 600;
       font-family: 'Inter', sans-serif;
-      color: #0f172a;
-      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-      border: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 12px;
       cursor: pointer;
-      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.16s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
       white-space: nowrap;
     }
 
-    .btn-primary:hover {
+    .glass-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.5);
-      filter: brightness(1.08);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(167, 139, 250, 0.18));
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 12px 24px rgba(56, 189, 248, 0.25),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
-    .btn-primary:active {
+    .glass-btn:active {
       transform: translateY(0);
+    }
+
+    .glass-btn-add {
+      padding: 13px 22px;
+      font-size: 0.94rem;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(167, 139, 250, 0.24));
+      border-color: rgba(186, 230, 253, 0.48);
+    }
+
+    .glass-btn-sm {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+    }
+
+    .glass-btn-save {
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.3), rgba(56, 189, 248, 0.22));
+      border-color: rgba(167, 243, 208, 0.48);
+    }
+
+    .glass-btn-save:hover {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.45), rgba(56, 189, 248, 0.34));
+    }
+
+    .glass-btn-delete {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+      color: #fecaca;
+      background: linear-gradient(135deg, rgba(248, 113, 113, 0.2), rgba(220, 38, 38, 0.1));
+      border-color: rgba(252, 165, 165, 0.36);
+    }
+
+    .glass-btn-delete:hover {
+      background: linear-gradient(135deg, rgba(248, 113, 113, 0.38), rgba(220, 38, 38, 0.22));
+      border-color: rgba(254, 202, 202, 0.6);
+      box-shadow: 0 10px 22px rgba(239, 68, 68, 0.24),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     /* Task List Header */
@@ -319,19 +393,24 @@
       justify-content: space-between;
       gap: 14px;
       padding: 15px 18px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-left: 4px solid var(--accent-primary);
-      border-radius: 14px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 4px solid var(--accent-violet);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.18);
       transition: all 0.22s ease;
       animation: slideIn 0.28s ease forwards;
     }
 
+    li.task-box.delete-card {
+      border-left-color: #f87171;
+    }
+
     li.task-box:hover {
-      border-color: rgba(56, 189, 248, 0.38);
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.11), rgba(129, 140, 248, 0.06));
+      border-color: rgba(255, 255, 255, 0.34);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(56, 189, 248, 0.06));
     }
 
     .task-main {
@@ -348,9 +427,9 @@
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 8px;
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent-primary);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(167, 139, 250, 0.18);
+      color: #ddd6fe;
+      border: 1px solid rgba(196, 181, 253, 0.34);
       flex-shrink: 0;
     }
 
@@ -366,8 +445,8 @@
       padding: 8px 12px;
       font-size: 0.92rem;
       border-radius: 9px;
-      background: rgba(9, 13, 22, 0.85);
-      border: 1px solid var(--accent-primary);
+      background: rgba(9, 13, 30, 0.75);
+      border: 1px solid var(--accent-cyan);
     }
 
     .task-actions {
@@ -375,61 +454,6 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
-    }
-
-    .btn-glass {
-      padding: 7px 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      font-family: 'Inter', sans-serif;
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-glass:hover {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-
-    .btn-save {
-      padding: 7px 13px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      font-family: 'Inter', sans-serif;
-      color: #06281e;
-      background: linear-gradient(135deg, #34d399, #38bdf8);
-      border: none;
-      border-radius: 9px;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(52, 211, 153, 0.3);
-      transition: all 0.2s ease;
-    }
-
-    .btn-save:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-cancel {
-      padding: 7px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      font-family: 'Inter', sans-serif;
-      color: var(--text-muted);
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(248, 113, 113, 0.28);
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-cancel:hover {
-      color: var(--error-text);
-      background: rgba(239, 68, 68, 0.22);
     }
 
     /* System & Ops Tab Glass Cards */
@@ -443,10 +467,11 @@
     .glass-box {
       padding: 18px;
       border-radius: 16px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     .glass-box-label {
@@ -462,18 +487,19 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 1.05rem;
       font-weight: 600;
-      color: var(--accent-primary);
+      color: #e0f2fe;
     }
 
     .toast {
       margin-top: 14px;
       padding: 10px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 0.84rem;
       font-weight: 500;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #bae6fd;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(186, 230, 253, 0.36);
+      color: #e0f2fe;
       display: none;
     }
 
@@ -486,8 +512,9 @@
       text-align: center;
       padding: 36px 20px;
       color: var(--text-muted);
-      background: rgba(15, 23, 42, 0.4);
-      border: 1px dashed rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
       border-radius: 14px;
       font-size: 0.95rem;
     }
@@ -497,16 +524,22 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
       .dashboard-container { padding: 22px 16px; }
+      .glass-tabs { grid-template-columns: 1fr; }
       form { flex-direction: column; }
-      .btn-primary { width: 100%; }
+      .glass-btn-add { width: 100%; }
       li.task-box { flex-direction: column; align-items: stretch; }
       .task-actions { justify-content: flex-end; }
     }
   </style>
 </head>
 <body>
+  <div class="galaxy-bg" aria-hidden="true">
+    <div class="galaxy-swirl"></div>
+    <div id="starsLayer" class="stars-layer"></div>
+  </div>
+
   <div class="dashboard-container">
     <div class="header">
       <div class="title-group">
@@ -516,11 +549,15 @@
       <div id="health" class="badge">Checking health...</div>
     </div>
 
-    <!-- Glass Tabs -->
+    <!-- Transparent Glass Tabs -->
     <div class="glass-tabs" role="tablist" aria-label="Task Tracker Views">
       <button type="button" class="glass-tab active" role="tab" aria-selected="true" data-tab="tasksTab">
         <span>Tasks &amp; Rename</span>
         <span id="tabTaskCount" class="tab-pill">0</span>
+      </button>
+      <button type="button" class="glass-tab" role="tab" aria-selected="false" data-tab="deleteTab">
+        <span>Task Delete</span>
+        <span id="deleteTabCount" class="tab-pill">0</span>
       </button>
       <button type="button" class="glass-tab" role="tab" aria-selected="false" data-tab="opsTab">
         <span>System &amp; Ops</span>
@@ -531,7 +568,7 @@
     <div id="tasksTab" class="tab-panel active" role="tabpanel">
       <form id="taskForm">
         <input id="taskInput" type="text" placeholder="Add a deployment or ops task..." required />
-        <button type="submit" class="btn-primary">+ Add Task</button>
+        <button type="submit" class="glass-btn glass-btn-add">+ Add Task</button>
       </form>
 
       <div class="list-header">
@@ -540,10 +577,18 @@
       </div>
 
       <ul id="taskList"></ul>
-      <div id="toast" class="toast"></div>
     </div>
 
-    <!-- Tab 2: System & Ops -->
+    <!-- Tab 2: Dedicated Task Delete -->
+    <div id="deleteTab" class="tab-panel" role="tabpanel">
+      <div class="list-header">
+        <span>Select Tasks to Remove</span>
+        <span id="deleteListCount">0 tasks</span>
+      </div>
+      <ul id="deleteTaskList"></ul>
+    </div>
+
+    <!-- Tab 3: System & Ops -->
     <div id="opsTab" class="tab-panel" role="tabpanel">
       <div class="ops-grid">
         <div class="glass-box">
@@ -565,16 +610,40 @@
           <div class="glass-box-label" style="margin-bottom:4px;">Live Telemetry Refresh</div>
           <p style="font-size:0.88rem; color:var(--text-muted);">Re-check `/api/health` and reload tasks from the backend.</p>
         </div>
-        <button type="button" id="refreshBtn" class="btn-glass">Refresh Now</button>
+        <button type="button" id="refreshBtn" class="glass-btn">Refresh Now</button>
       </div>
     </div>
+
+    <div id="toast" class="toast"></div>
   </div>
 
   <script>
     const STORAGE_KEY = "dibya_renamed_tasks_v1";
+    const DELETED_KEY = "dibya_deleted_tasks_v1";
     let currentTasks = [];
     let editingTaskId = null;
     let draftTitle = "";
+
+    /* Generate Starfield */
+    (function createStarfield() {
+      const layer = document.getElementById("starsLayer");
+      if (!layer) return;
+      const starCount = 95;
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("span");
+        star.className = "star";
+        const size = (Math.random() * 2.2 + 1).toFixed(1);
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.setProperty("--dur", `${(Math.random() * 4 + 2.5).toFixed(1)}s`);
+        star.style.setProperty("--delay", `${(Math.random() * 4).toFixed(1)}s`);
+        star.style.setProperty("--min-op", `${(Math.random() * 0.25 + 0.15).toFixed(2)}`);
+        star.style.setProperty("--max-op", `${(Math.random() * 0.4 + 0.6).toFixed(2)}`);
+        layer.appendChild(star);
+      }
+    })();
 
     function showToast(message) {
       const toast = document.getElementById("toast");
@@ -586,21 +655,43 @@
       }, 2600);
     }
 
-    function getSavedRenames() {
+    function readJsonMap(key) {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return JSON.parse(localStorage.getItem(key) || "{}");
       } catch {
         return {};
       }
     }
 
-    function saveRenameLocally(id, title) {
-      const map = getSavedRenames();
-      map[String(id)] = title;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    function writeJsonMap(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
     }
 
-    /* Glass Tab Switching */
+    function saveRenameLocally(id, title) {
+      const map = readJsonMap(STORAGE_KEY);
+      map[String(id)] = title;
+      writeJsonMap(STORAGE_KEY, map);
+    }
+
+    function clearRenameLocally(id) {
+      const map = readJsonMap(STORAGE_KEY);
+      delete map[String(id)];
+      writeJsonMap(STORAGE_KEY, map);
+    }
+
+    function markDeletedLocally(id) {
+      const map = readJsonMap(DELETED_KEY);
+      map[String(id)] = true;
+      writeJsonMap(DELETED_KEY, map);
+    }
+
+    function unmarkDeletedLocally(id) {
+      const map = readJsonMap(DELETED_KEY);
+      delete map[String(id)];
+      writeJsonMap(DELETED_KEY, map);
+    }
+
+    /* Transparent Glass Tab Switching */
     document.querySelectorAll(".glass-tab").forEach((tabBtn) => {
       tabBtn.addEventListener("click", () => {
         const targetId = tabBtn.getAttribute("data-tab");
@@ -665,6 +756,79 @@
       return false;
     }
 
+    async function deleteTask(taskId) {
+      markDeletedLocally(taskId);
+      clearRenameLocally(taskId);
+      if (editingTaskId === taskId) {
+        editingTaskId = null;
+        draftTitle = "";
+      }
+      currentTasks = currentTasks.filter((item) => item.id !== taskId);
+      renderTasks();
+
+      try {
+        const res = await fetch(`/api/tasks/${taskId}`, { method: "DELETE" });
+        if (res.ok) {
+          document.getElementById("syncStatus").textContent = "API (DELETE)";
+          showToast(`Task #${taskId} deleted.`);
+          return;
+        }
+      } catch {
+        // Fall back to local removal if DELETE endpoint is not implemented yet
+      }
+
+      document.getElementById("syncStatus").textContent = "Deleted Locally";
+      showToast(`Task #${taskId} removed.`);
+    }
+
+    function renderDeleteTabList() {
+      const deleteList = document.getElementById("deleteTaskList");
+      const deleteCountEl = document.getElementById("deleteListCount");
+      const deleteTabCount = document.getElementById("deleteTabCount");
+
+      deleteCountEl.textContent = `${currentTasks.length} ${currentTasks.length === 1 ? "task" : "tasks"}`;
+      deleteTabCount.textContent = String(currentTasks.length);
+      deleteList.innerHTML = "";
+
+      if (currentTasks.length === 0) {
+        deleteList.innerHTML = `<div class="empty-state">No tasks available to delete.</div>`;
+        return;
+      }
+
+      currentTasks.forEach((t) => {
+        const li = document.createElement("li");
+        li.className = "task-box delete-card";
+
+        const main = document.createElement("div");
+        main.className = "task-main";
+
+        const idBadge = document.createElement("span");
+        idBadge.className = "task-id";
+        idBadge.textContent = `#${t.id}`;
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "task-title";
+        titleSpan.textContent = t.title;
+
+        main.appendChild(idBadge);
+        main.appendChild(titleSpan);
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "glass-btn glass-btn-delete";
+        deleteBtn.textContent = "Delete Task";
+        deleteBtn.addEventListener("click", () => deleteTask(t.id));
+
+        actions.appendChild(deleteBtn);
+        li.appendChild(main);
+        li.appendChild(actions);
+        deleteList.appendChild(li);
+      });
+    }
+
     function renderTasks() {
       const list = document.getElementById("taskList");
       const countEl = document.getElementById("taskCount");
@@ -680,6 +844,7 @@
 
       if (currentTasks.length === 0) {
         list.innerHTML = `<div class="empty-state">No deployment or ops tasks queued yet. Add one above!</div>`;
+        renderDeleteTabList();
         return;
       }
 
@@ -721,7 +886,7 @@
 
           const saveBtn = document.createElement("button");
           saveBtn.type = "button";
-          saveBtn.className = "btn-save";
+          saveBtn.className = "glass-btn glass-btn-save";
           saveBtn.textContent = "Save Task";
           saveBtn.addEventListener("click", async () => {
             const trimmed = draftTitle.trim();
@@ -740,7 +905,7 @@
 
           const cancelBtn = document.createElement("button");
           cancelBtn.type = "button";
-          cancelBtn.className = "btn-cancel";
+          cancelBtn.className = "glass-btn glass-btn-sm";
           cancelBtn.textContent = "Cancel";
           cancelBtn.addEventListener("click", () => {
             editingTaskId = null;
@@ -748,8 +913,15 @@
             renderTasks();
           });
 
+          const deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          deleteBtn.className = "glass-btn glass-btn-delete";
+          deleteBtn.textContent = "Delete";
+          deleteBtn.addEventListener("click", () => deleteTask(t.id));
+
           actions.appendChild(saveBtn);
           actions.appendChild(cancelBtn);
+          actions.appendChild(deleteBtn);
           li.appendChild(main);
           li.appendChild(actions);
           list.appendChild(li);
@@ -762,7 +934,7 @@
 
           const renameBtn = document.createElement("button");
           renameBtn.type = "button";
-          renameBtn.className = "btn-glass";
+          renameBtn.className = "glass-btn glass-btn-sm";
           renameBtn.textContent = "Rename";
           renameBtn.addEventListener("click", () => {
             editingTaskId = t.id;
@@ -770,23 +942,35 @@
             renderTasks();
           });
 
+          const deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          deleteBtn.className = "glass-btn glass-btn-delete";
+          deleteBtn.textContent = "Delete";
+          deleteBtn.addEventListener("click", () => deleteTask(t.id));
+
           actions.appendChild(renameBtn);
+          actions.appendChild(deleteBtn);
           li.appendChild(main);
           li.appendChild(actions);
           list.appendChild(li);
         }
       });
+
+      renderDeleteTabList();
     }
 
     async function loadTasks() {
       const res = await fetch("/api/tasks");
       const tasks = await res.json();
-      const savedRenames = getSavedRenames();
+      const savedRenames = readJsonMap(STORAGE_KEY);
+      const deletedMap = readJsonMap(DELETED_KEY);
 
-      currentTasks = tasks.map((t) => ({
-        ...t,
-        title: savedRenames[String(t.id)] || t.title,
-      }));
+      currentTasks = tasks
+        .filter((t) => !deletedMap[String(t.id)])
+        .map((t) => ({
+          ...t,
+          title: savedRenames[String(t.id)] || t.title,
+        }));
 
       renderTasks();
     }
@@ -796,11 +980,19 @@
       const input = document.getElementById("taskInput");
       const title = input.value.trim();
       if (!title) return;
-      await fetch("/api/tasks", {
+      const res = await fetch("/api/tasks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title }),
       });
+      try {
+        const created = await res.json();
+        if (created && created.id !== undefined) {
+          unmarkDeletedLocally(created.id);
+        }
+      } catch {
+        // Ignore if response has no JSON body
+      }
       input.value = "";
       await loadTasks();
       showToast("New task added to queue.");
