@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        git 'Default'
-    }
-
     stages {
         stage('Checkout') {
             steps {
@@ -14,7 +10,7 @@ pipeline {
 
         stage('Build Images') {
             steps {
-                sh 'docker compose build backend frontend'
+                sh 'docker compose build'
             }
         }
 
