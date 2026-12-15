@@ -1,6 +1,6 @@
-# 3-Tier DevOps Project
+# 3-Tier Flask App Project
 
-A beginner-friendly 3-tier web application deployment project. It demonstrates how a frontend, backend API, and database work together, and how DevOps tools can be used to build, deploy, and monitor the application.
+A 3-tier web application deployment project. It demonstrates how a frontend, backend API, and database work together, and how DevOps tools can be used to build, deploy, and monitor the application.
 
 ## 1. Project at a glance
 
