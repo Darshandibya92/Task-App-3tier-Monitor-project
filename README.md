@@ -73,7 +73,7 @@ The known project files and directories are:
 ├── monitoring/
 │   └── prometheus.yml         # Prometheus scrape configuration
 ├── Jenkinsfile                # Jenkins CI/CD pipeline
-├── docker-compose.yml         # Docker Compose stack definition (if present)
+├── docker-compose.yml         # Docker Compose stack definition
 └── README.md                  # Project documentation
 ```
 
@@ -277,6 +277,3 @@ After completing this project, you should be able to explain:
 
 ---
 
-## Configuration details to verify
-
-Before treating this README as an exact runbook, compare it with the repository's `docker-compose.yml`, `Jenkinsfile`, backend configuration, and Prometheus configuration. Add the actual service names, host port mappings, environment variable names (never their secret values), health-check paths, metrics endpoint, and Jenkins pipeline stages. These details were not included in the original README, so this document intentionally does not guess them.
