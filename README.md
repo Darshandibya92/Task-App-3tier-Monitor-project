@@ -1,4 +1,4 @@
-# 3-Tier Flask App Project
+# OpsStack : Layered Web Application with Automated Delivery
 
 A 3-tier web application deployment project. It demonstrates how a frontend, backend API, and database work together, and how DevOps tools can be used to build, deploy, and monitor the application.
 
