@@ -192,8 +192,6 @@ The `Jenkinsfile` contains the pipeline definition. At a high level, a typical w
 4. The pipeline builds and deploys the application using the commands and configuration defined in the project.
 5. The deployment can be checked by reviewing the container status and application logs.
 
-**Important:** The exact pipeline stages, triggers, credentials, and deployment commands are determined by the actual `Jenkinsfile`. Configure Jenkins credentials securely; do not store passwords, tokens, or private keys in source code.
-
 ## 8. Monitoring with Prometheus and Grafana
 
 Monitoring components in this project:
@@ -233,37 +231,7 @@ The project identifies **AWS EC2 running Ubuntu Linux** as its cloud hosting env
 
 Do not expose the database publicly. Restrict administrative interfaces such as Jenkins and Grafana to trusted IP addresses or a private network. Use HTTPS and secure credentials for a real deployment.
 
-## 10. Troubleshooting
-
-**A container is not starting**
-
-```bash
-docker compose ps
-docker compose logs -f
-```
-
-Check the error message, required environment variables, image build, and port mappings.
-
-**The frontend cannot reach the backend**
-
-- Confirm both services are running.
-- Check the API URL configured in the frontend.
-- Check the Compose network and backend service name.
-- Review browser developer tools and backend logs.
-
-**The backend cannot connect to PostgreSQL**
-
-- Confirm the database service is running.
-- Check the database hostname, credentials, and database name used by the backend.
-- From one container, use the database service name on the Compose network rather than `localhost` to reach another container.
-
-**Prometheus cannot scrape the backend**
-
-- Check the metrics endpoint exposed by Flask.
-- Confirm the Prometheus target uses a hostname and port reachable from the Prometheus container.
-- Review the scrape configuration and Prometheus target status.
-
-## 11. Project learning outcomes
+## 10. Project learning outcomes
 
 After completing this project, you should be able to explain:
 
