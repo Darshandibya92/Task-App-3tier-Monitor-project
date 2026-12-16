@@ -68,10 +68,10 @@ The known project files and directories are:
 
 ```text
 3-tier-devops-project/
-├── frontend/                  # Nginx and HTML/JavaScript frontend
+├── frontend/                  # Nginx and HTML/Script frontend
 ├── backend/                   # Flask REST API and Prometheus client
 ├── monitoring/
-│   └── prometheus.yml         # Prometheus scrape configuration
+│   └── prometheus.yml         # Prometheus configuration
 ├── Jenkinsfile                # Jenkins CI/CD pipeline
 ├── docker-compose.yml         # Docker Compose stack definition
 └── README.md                  # Project documentation
